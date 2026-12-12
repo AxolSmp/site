@@ -545,6 +545,9 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   links.forEach(l => l.classList.toggle("on", l.hash === "#" + e.target.id));
   $("#biome").textContent = e.target.dataset.biome;
+  // L'adresse suit la section affichée (#serveur, #regles…), sans ajouter d'entrée dans l'historique
+  const hash = e.target.id ? "#" + e.target.id : location.pathname + location.search;
+  if (location.hash !== (e.target.id ? hash : "")) history.replaceState(null, "", hash);
 }), { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("[data-biome]").forEach(s => spy.observe(s));
 
