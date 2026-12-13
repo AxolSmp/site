@@ -305,6 +305,7 @@ footer b{color:var(--pink)}
   section{padding:56px 0}
   .head{margin-bottom:26px}
   .gui{padding:16px}
+  .step{padding-top:42px}   /* le numéro ne mord plus sur le titre */
   .rule{padding:12px}
   .toast{left:12px;right:12px;top:auto;bottom:16px;transform:translateY(160%)}
   .toast.show{transform:none}
@@ -858,9 +859,18 @@ function konamiStep(k) {
   konami = k === KONAMI[konami] ? konami + 1 : (k === KONAMI[0] ? 1 : 0);
   if (konami === KONAMI.length) { konami = 0; modeNether(); }
 }
+const RICKROLL = "https://youtu.be/dQw4w9WgXcQ";
+function checkCode(txt) {           // regarde si le texte tapé finit par un code secret
+  txt = txt.toLowerCase();
+  if (txt.endsWith("landy")) { landyNage(); return true; }
+  if (["rickroll", "67", "six seven", "sixseven"].some(m => txt.endsWith(m))) {
+    location.href = RICKROLL; return true;
+  }
+  return false;
+}
 function typeChar(c) {
-  typed = (typed + c.toLowerCase()).slice(-5);
-  if (typed === "landy") { typed = ""; landyNage(); return true; }
+  typed = (typed + c.toLowerCase()).slice(-12);
+  if (checkCode(typed)) { typed = ""; return true; }
   return false;
 }
 
@@ -881,8 +891,7 @@ secretPad.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
   if (avant === KONAMI.length - 1 && b.dataset.k === "a") showPad(false);   // code réussi : on ferme pour voir l'effet
 });
 padInput.addEventListener("input", e => {
-  const c = (e.data || padInput.value.slice(-1) || "");
-  if (c.length === 1 && typeChar(c)) { padInput.value = ""; padInput.blur(); showPad(false); }
+  if (checkCode(padInput.value.trim())) { padInput.value = ""; padInput.blur(); showPad(false); }
 });
 </script>
 </body>
